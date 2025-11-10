@@ -10,11 +10,32 @@ body {
 }
 
 .galeria {
-    display: columns;
     columns: 4;
+    gap: 8px;
 }
 
-.galeria img {
+.item-galeria {
+    position: relative;
+    margin-bottom: 16px;
+    break-inside: avoid;
+    border-radius: 5%;
+    overflow: hidden;
+}
+
+.item-galeria img {
     width: 100%;
-    padding-block: 8px;
-}   	
+    display: block;
+    border-radius: 5%;
+}
+
+.legenda {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.7); 
+    color: white;
+    padding: 8px;
+    text-align: center;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}

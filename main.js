@@ -42,31 +42,28 @@ const imagens = [
     }
 ]
 
-function criarImagem(srcImagem) {
+function criarImagem(carro) {
     const galeria = document.getElementById('galeria')
-    const div = document.createElement('div')
+
+    const container = document.createElement('div')
+    container.classList.add('item-galeria')
+
     const imagem = document.createElement('img')
-    imagem.src = srcImagem.url
-    galeria.appendChild(div)
-    imagem.style.marginBottom = '0px'
-    imagem.style.marginLeft = '0'
-    imagem.style.backgroundColor = 'black'
-    imagem.style.color = 'white'
-    imagem.style.content = 'ahhhhhhh'
-    div.appendChild(imagem)
+    imagem.src = carro.url
+    imagem.alt = carro.nome
+
+    const legenda = document.createElement('div')
+    legenda.classList.add('legenda')
+    legenda.textContent = carro.nome
+
+    container.appendChild(imagem)
+    container.appendChild(legenda)
+    galeria.appendChild(container)
 }
+
 
 function carregarImagem() {
     const galeria = document.getElementById('galeria')
-
-    // let i = 0
-    // while (i < imagens.length) {
-    //     const imagem = document.createElement('img')
-    //     imagem.src = imagens[i]
-
-    //     galeria.appendChild(imagem)
-    //     i++
-    // }
 
     imagens.forEach(criarImagem)
 }
